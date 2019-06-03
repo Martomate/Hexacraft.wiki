@@ -1,5 +1,3 @@
-# Coordinates
-
 There are several different kinds of coordinates in Hexacraft.
 
 Some coordinates are used to refer to blocks, and others to refer to any position in the world.
