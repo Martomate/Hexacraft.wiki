@@ -5,6 +5,9 @@ In Hexacraft the world is a cylinder. The transformation from coordinates on the
 # Derivation of the transformation
 
 ## Polar coordinates
+
+![cylinder_transform_polar](https://github.com/Martomate/Hexacraft/wiki/cylinder_transform_polar.png)
+
 ### Formula
 ```
 y' = r cos(ϕ)
@@ -12,8 +15,8 @@ z' = r sin(ϕ)
 ```
 where
 ```
-r = C exp(2πy)
-phi = 2πz / L
+r = C exp(2πy / L)
+ϕ = 2πz / L
 ```
 
 ### Derivation
@@ -34,7 +37,7 @@ z' = r sin(ϕ)
 where
 ```
 η = 2πx / L
-r = C exp(2πy)
+r = C exp(2πy / L)
 ϕ = 2πz / L
 ```
 
