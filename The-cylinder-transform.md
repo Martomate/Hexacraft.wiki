@@ -15,7 +15,7 @@ z' = r sin(ϕ)
 ```
 where
 ```
-r = C exp(2πy)
+r = C exp(2πy / L)
 ϕ = 2πz / L
 ```
 
@@ -37,7 +37,7 @@ z' = r sin(ϕ)
 where
 ```
 η = 2πx / L
-r = C exp(2πy)
+r = C exp(2πy / L)
 ϕ = 2πz / L
 ```
 
