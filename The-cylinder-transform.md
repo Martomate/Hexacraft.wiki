@@ -6,7 +6,7 @@ In Hexacraft the world is a cylinder. The transformation from coordinates on the
 
 ## Polar coordinates
 
-![cylinder_transform_polar](https://github.com/Martomate/Hexacraft/wiki/cylinder_transform_polar.png)
+[[/images/cylinder_transform_polar.png|cylinder_transform_polar]]
 
 ### Formula
 ```
