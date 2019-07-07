@@ -8,6 +8,12 @@ In Hexacraft the world is a cylinder. The transformation from coordinates on the
 
 [[/images/cylinder_transform_polar.png|cylinder_transform_polar]]
 
+The world in Hexacraft is practically infinite, except in the z-direction where it wraps around the cylinder. Being infinite becomes a problem in the y-direction, where the distance to the center-line of the cylinder is determined. Having and infinite range of y-values would require the cylinder to have infinite radius, which clearly is not the case for normal cylinders. 
+
+To solve this problem one can make the steps toward the center smaller and smaller so that there can be infinitely many steps, but the center is never reached. There are many ways of doing this, so how do we choose the best one? Just like in many other situations where there are too many choices, we introduce some criteria that the transformation needs to fulfill. 
+
+The criteria used in this case say that the geometry of the world should be the same at any depth. For example, a square at depth 0 should still be square if it is moved to depth -100. This can be seen in the figure where the boxes are of similar shape at different depths.
+
 ### Formula
 ```
 y' = r cos(ϕ)
@@ -20,6 +26,18 @@ r = C exp(2πy / L)
 ```
 
 ### Derivation
+
+To derive these formulas we start with what we already know: the criteria. As previously stated the shape of an oblect should be similar at all depths. In the image we see that the width of a box is approximately equal to the height of the box, and if the boxes were much smaller these lengths would become more and more equal. This is the basis of the derivation of the folumas above; the ratio between the height and width of these boxes is constant when the boxes get very small.
+
+[[/images/cylinder_transform_polar_variables.png|cylinder_transform_polar_variables]]
+
+Let's say that we start with a square located at (z, y) with side length Δ. In the first figure Δ was 1. The length of the inner width (the part of the small circle) is `r*δϕ` and the height is `r(y+Δ)-r(y)`, forming the ratio `(r(y+Δ)-r(y)) / (r*δϕ)`. The criteria tells us that this ratio should go to 1 when Δ goes to 0.
+
+[[/images/cylinder_transform_polar_calculation.png|cylinder_transform_polar_calculation]]
+
+After some rewriting (see above) of the ratio we get `dr/dy = 2πr / L`, which is a differential equation with the solution `r = C exp(2πy / L)`. To get the expression for φ we simply scale z so that z=0 maps to φ=0 and z=L maps to φ=2π.
+
+There is, however, still an unknown variable left. The expression for r contains a C. This is not actually a problem, and it only means that we are free to scale the entire world by any factor we want. It allows us to use any unit we want for measuring the lengths in the game. In Hexacraft C is set to `L / (2π)` to avoid problems with clipping, but it can really be any (positive) number.
 ## Along the cylinder
 ### Formula
 ```
