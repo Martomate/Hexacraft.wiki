@@ -16,13 +16,13 @@ The criteria used in this case say that the geometry of the world should be the 
 
 ### Formula
 ```
-y' = r cos(ϕ)
-z' = r sin(ϕ)
+y' = r cos(φ)
+z' = r sin(φ)
 ```
 where
 ```
 r = C exp(2πy / L)
-ϕ = 2πz / L
+φ = 2πz / L
 ```
 
 ### Derivation
@@ -31,32 +31,44 @@ To derive these formulas we start with what we already know: the criteria. As pr
 
 [[/images/cylinder_transform_polar_variables.png|cylinder_transform_polar_variables]]
 
-Let's say that we start with a square located at (z, y) with side length Δ. In the first figure Δ was 1. The length of the inner width (the part of the small circle) is `r*δϕ` and the height is `r(y+Δ)-r(y)`, forming the ratio `(r(y+Δ)-r(y)) / (r*δϕ)`. The criteria tells us that this ratio should go to 1 when Δ goes to 0.
+Let's say that we start with a square located at (z, y) with side length Δ. In the first figure Δ was 1. The length of the inner width (the part of the small circle) is `r*δφ` and the height is `r(y+Δ)-r(y)`, forming the ratio `(r(y+Δ)-r(y)) / (r*δφ)`. The criteria tells us that this ratio should go to 1 when Δ goes to 0.
 
 [[/images/cylinder_transform_polar_calculation.png|cylinder_transform_polar_calculation]]
 
-After some rewriting (see above) of the ratio we get `dr/dy = 2πr / L`, which is a differential equation with the solution `r = C exp(2πy / L)`. To get the expression for φ we simply scale z so that z=0 maps to φ=0 and z=L maps to φ=2π.
+After some rewriting (see above) of the ratio we get `dr/dy = 2πr / L`, which is a differential equation with the solution `r = C exp(2πy / L)`. To get the expression for φ we simply scale z so that `z=0` maps to `φ=0` and `z=L` maps to `φ=2π`.
 
 There is, however, still an unknown variable left. The expression for r contains a C. This is not actually a problem, and it only means that we are free to scale the entire world by any factor we want. It allows us to use any unit we want for measuring the lengths in the game. In Hexacraft C is set to `L / (2π)` to avoid problems with clipping, but it can really be any (positive) number.
+
 ## Along the cylinder
+
+[[/images/cylinder_transform_x.png|cylinder_transform_x]]
+
+Taking the step from a circle to a cylinder requires the addition of a new dimension, which motivates us to introduce the x-axis. Moving in the x-direction is the same as moving along the cylinder, i.e. without going around it.
+
+On a normal cylinder this would work just fine, but we will soon see that a problem arises on our cylinder. Once again it has to do with preserving the shape of objects at different depths. 
+
+If we think back on the transformation to polar coordinates above we can see that everything becomes smaller when they are closer to the center. The same has to happen in the x-direction as to not make the objects elongated.
+
 ### Formula
 ```
 x' = r 2πx / L
 ```
 
 ### Derivation
+
+
 ## Putting it together
 ### Formula
 ```
 x' = r η
-y' = r cos(ϕ)
-z' = r sin(ϕ)
+y' = r cos(φ)
+z' = r sin(φ)
 ```
 where
 ```
 η = 2πx / L
 r = C exp(2πy / L)
-ϕ = 2πz / L
+φ = 2πz / L
 ```
 
 ### Comments
