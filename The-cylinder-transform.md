@@ -56,6 +56,15 @@ x' = r 2πx / L
 
 ### Derivation
 
+To derive this formula we can use the same criteria as for the polar transformation. The criteria says that the geometry should be the same at different depths, and an example would be that a square should look roughly like a square at any depth. In the case of the polar transformation the square was placed on the yz-plane, so for this derivation we can use a square placed parallel to the cylinder surface. We want a move in the x-direction and a move in the z-direction to result in the same distance traveled on the cylinder regardless of the y value.
+
+Let's start at `(x, z)` and move a distance Δ in either the x-direction or the z-direction. We will end up at `(x+Δ, z)` and `(x, z+Δ)` respectively. When these coordinates are transformed onto the cylinder we want the coordinate change to be the same in both cases. 
+
+The first case will end up at `(x'(x+Δ, z), r φ(x+Δ, z)` and the second at `(x'(x, z+Δ), r φ(x, z+Δ)`. We already have `φ = 2πz / L`, which is unrelated to x, which means that there is no movement around the cylinder when x is changed. The distance moved is therefore `x'(x+Δ, z) - x'(x, z)` in the first case. 
+
+We also decide that `x'` should be unrelated to `z`, which makes the `x'`-axis point in the same direction as the x-axis. With this restriction the distance moved is `r φ(x, z+Δ) - r φ(x, z)` in the second case.
+
+Since the distance moved in xz-space is Δ in both cases, we would like these expressions to be equal: `x'(x+Δ, z) - x'(x, z) = r φ(x, z+Δ) - r φ(x, z)`. Dividing by Δ we get `(x'(x+Δ, z) - x'(x, z)) / Δ = r (φ(x, z+Δ) - φ(x, z)) / Δ`. If Δ goes to 0 we get `dx'/dx = r dφ/dz = r 2π / L`. This can be solved by integrating both sides with respect to x: `x' = D + r 2πx / L`. Since we want `x' = 0` when `x = 0` we get that `D = 0`, giving us the final formula: `x' = r 2πx / L`.
 
 ## Putting it together
 ### Formula
