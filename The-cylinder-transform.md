@@ -1,8 +1,6 @@
-### This page is WIP
+## Introduction
 
 In Hexacraft the world is a cylinder. The transformation from coordinates on the cylinder to the coordinates in the universe is, however, not the same as for a normal cylinder. The transformation consists of two parts, where the last one is a normal cylindrical transformation, and the first one is responsible for the warping of the world.
-
-# Derivation of the transformation
 
 ## Polar coordinates
 
